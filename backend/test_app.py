@@ -46,7 +46,7 @@ class TestMarketplaceAPI(unittest.TestCase):
 		response = self.app.post('/users', json = {"name": "Jessica"})
 		self.assertEqual(response.status_code, 201)
 		self.assertEqual(response.get_json()['name'], "Jessica")
-		self.assertIN('id', response.get_json())
+		self.assertIn('id', response.get_json())
 
 if __name__ == '__main__':
 	unittest.main()
