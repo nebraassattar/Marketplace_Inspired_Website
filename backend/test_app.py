@@ -2,10 +2,10 @@ import unittest
 from main import app
 from unittest.mock import patch
 
-class TestMarketplaceAPI(unittest.Testcase):
+class TestMarketplaceAPI(unittest.TestCase):
 ''' This class tests different aspects of our Flask system for the Marketplace '''
 
-	def setup(self):
+	def setUp(self):
 		self.app = app.test_client()
 		self.app.testing = True
 
@@ -15,7 +15,7 @@ class TestMarketplaceAPI(unittest.Testcase):
 		self.assertEqual(response.status_code, 200)
 		self.assertIn('message', response.get_json())
 		self.assertIn('swagger_url', response.get_json())
-		self.assertEqual(data['message'], "Marketplace API running with mock data")
+		self.assertEqual(response.get_json()['message'], "Marketplace API running with mock data")
 
 	def test_swagger_docs_accessible(self):
 	''' Makes sure the Swagger docs are available '''
